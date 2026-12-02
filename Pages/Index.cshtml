@@ -2,61 +2,158 @@
 @model IndexModel
 @{
     ViewData["Title"] = "Home page";
-    ViewBag.Title = "Welcome to my website.";
+    ViewBag.Title = "Technology Leader - Agentic AI & Enterprise Integration";
+    var years = DateTime.Now.Year - 2008;
 }
 
-<script>
-    document.addEventListener("DOMContentLoaded", function() {
-        var video = document.getElementById("page-inner-home");
-        if (video) {
-            video.play().catch(error => console.log("Autoplay prevented:", error));
-        }
-    });
-</script>
-
 <div id="page-wrapper">
-    <!-- Video for Desktop View -->
-    <div class="video-container">
-        <video autoplay muted playsinline id="page-inner-home" class="video-home">
-            <source src="~/assets/Files/bghome5.mp4" type="video/mp4">
-            Your browser does not support HTML5 video.
-        </video>
-    </div>
+    <div id="page-inner">
 
-    <!-- Static Div for Mobile View -->
-    <div class="mobile-container" style="border:thin; border-color:yellow; background-image: url('/assets/img/mobilebg.png'); background-size: cover; background-repeat: no-repeat; background-position: center; margin:auto; padding:unset; justify-content:center; text-align:center; color:aliceblue; font-family:Verdana, Geneva, Tahoma, sans-serif;">
-        <h1 style="white-space: nowrap; font-size:24px; text-decoration:solid;">Welcome to My Professional Space</h1>
-        <div class="profile-img" style="text-align:center; align-content:center;">
-            <center>
-                <img src="/assets/img/myAvatar.jpg" class="img-responsive img-circle" style="max-height:200px;" />
-            </center>
-        </div>
-        <div class="container">
-            <div class="row">
-                <div class="col-12">
-                    <div class="custom-divider"></div>
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-text">
+                <div class="hero-kicker">Melbourne, Australia &middot; @years+ years in technology</div>
+                <h1>I build <span>AI agents</span> and enterprise integrations that businesses rely on.</h1>
+                <p class="lead-x">
+                    Technology leader with deep roots in banking, payments and fintech. I connect platforms like Workday, Stripe and AWS,
+                    and I design safe, human-in-the-loop AI tools that take the busywork out of operations, backed by an MBA in strategy and operational excellence.
+                </p>
+                <div class="actions">
+                    <a asp-page="/ProjectsAndCaseStudies" class="btn-cta">See my work</a>
+                    <a href="~/assets/Files/DawoodAli.pdf" target="_blank" class="btn-ghost">Download CV</a>
+                    <a href="https://www.linkedin.com/in/dawoodali009" target="_blank" rel="noopener" class="btn-ghost"><i class="fa fa-linkedin"></i>&nbsp; LinkedIn</a>
                 </div>
             </div>
-        </div>
-        <div style="background:rgba(0, 0, 0, 0.5); padding: 10px; border-radius: 5px; text-align:justify; color:antiquewhite; font-family:Verdana, Geneva, Tahoma, sans-serif; font-size:14px;">
-            <p>
-                I'm Dawood Ali, a seasoned technology professional with extensive experience across banking, aviation, payments, e-commerce, media, and broadcasting.
-                With strong leadership and interpersonal skills, I bring a unique blend of technical expertise and business acumen, backed by qualifications in Computer Science
-                and Business Administration from reputable institutions.
-           </p>
-            <p>
-                This website is your gateway to exploring my career journey, skills, key projects, case studies, and insights
-                through my blog. 
-            </p>
-            <p>
-                You can also download my resume and connect with me for potential collaborations. Feel free to explore and get to know more about my work!
-            </p>
-        <div class="row">
-            <div class="col-12">
-                <div class="custom-divider"></div>
+            <div class="hero-photo">
+                <img src="~/assets/img/dawood-portrait.jpg" alt="Dawood Ali" />
+                <div class="now"><span class="dot"></span>Currently <b>Workday Middleware Developer at MYOB</b></div>
             </div>
-        </div>
-        </div>
-    </div>
+        </section>
 
+        <!-- Proof points -->
+        <div class="stats">
+            <div class="stat"><div class="num">@years+</div><div class="lbl">years building software</div></div>
+            <div class="stat"><div class="num">80+</div><div class="lbl">Workday integrations delivered</div></div>
+            <div class="stat"><div class="num">30+</div><div class="lbl">products &amp; projects shipped</div></div>
+            <div class="stat"><div class="num">4</div><div class="lbl">countries: Pakistan, UAE, NZ, Australia</div></div>
+        </div>
+
+        <!-- What I do -->
+        <section class="section">
+            <h2 class="section-title">What I do</h2>
+            <p class="section-lead">I sit where technology, operations and strategy meet: turning messy processes and disconnected systems into reliable, well-governed solutions.</p>
+            <div class="grid grid-4">
+                <div class="card-x">
+                    <div class="icon-badge"><i class="fa fa-magic"></i></div>
+                    <h3>Agentic AI &amp; automation</h3>
+                    <p>AI agents and RAG assistants with a human in the loop: every action reviewed, every answer cited, credentials kept safe.</p>
+                </div>
+                <div class="card-x">
+                    <div class="icon-badge"><i class="fa fa-exchange"></i></div>
+                    <h3>Enterprise integration</h3>
+                    <p>Workday (HCM &amp; Financials), Stripe, AWS, SFTP and APIs. Laid the foundation of Westpac NZ's Workday integration ecosystem.</p>
+                </div>
+                <div class="card-x">
+                    <div class="icon-badge"><i class="fa fa-credit-card"></i></div>
+                    <h3>Payments &amp; fintech</h3>
+                    <p>PCI DSS payment gateways, airline payment and fraud systems at flydubai, and Stripe payout accounting today.</p>
+                </div>
+                <div class="card-x">
+                    <div class="icon-badge"><i class="fa fa-line-chart"></i></div>
+                    <h3>Leadership &amp; strategy</h3>
+                    <p>MBA (Otago) in strategy and operational excellence. Led teams, mentored developers and set engineering practices.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured work -->
+        <section class="section">
+            <h2 class="section-title">Featured work</h2>
+            <p class="section-lead">Recent products I designed and built end to end.</p>
+            <div class="grid grid-3">
+                <div class="card-x proj featured">
+                    <span class="chip teal">Agentic AI</span>
+                    <h3>Afterclass: AI companion for my MBA</h3>
+                    <p>Private RAG system over a full 13-paper MBA, with an assistant per paper and citations to the exact slide, page or video timestamp.</p>
+                    <div><span class="chip">Python</span><span class="chip">pgvector</span><span class="chip">Ollama</span><span class="chip">Claude</span></div>
+                </div>
+                <div class="card-x proj featured">
+                    <span class="chip teal">Agentic AI</span>
+                    <h3>AtlassianPilot</h3>
+                    <p>Copilot-powered agents for Jira and Confluence. Every write shows the exact payload and needs approval; 175 automated tests.</p>
+                    <div><span class="chip">.NET 10</span><span class="chip">Copilot SDK</span><span class="chip">REST</span></div>
+                </div>
+                <div class="card-x proj featured">
+                    <span class="chip teal">AI operations</span>
+                    <h3>Integration Incident Investigator</h3>
+                    <p>AI root-cause analysis for integration incidents, with reviewed evidence, recurrence detection and ready-to-send Jira and Teams drafts.</p>
+                    <div><span class="chip">.NET 10</span><span class="chip">Clean Architecture</span><span class="chip">Claude / OpenAI</span></div>
+                </div>
+                <div class="card-x proj">
+                    <span class="chip">Workday tooling</span>
+                    <h3>HydrogenXML</h3>
+                    <p>Free XSLT workbench for Workday developers: live preview, precise diagnostics and 90MB+ files transformed in seconds.</p>
+                    <div><span class="chip">C#</span><span class="chip">Saxon-HE</span></div>
+                </div>
+                <div class="card-x proj">
+                    <span class="chip">Automation</span>
+                    <h3>Bot.MJ: morning integration health check</h3>
+                    <p>Replaced a manual multi-system routine with one report across SFTP, AWS S3/SQS, Workday, PostgreSQL and SQL Server.</p>
+                    <div><span class="chip">.NET 8</span><span class="chip">AWS SDK</span><span class="chip">Workday API</span></div>
+                </div>
+                <div class="card-x proj">
+                    <span class="chip">Fintech</span>
+                    <h3>XMLToStatement</h3>
+                    <p>Turns ISO 20022 camt bank files into readable statements with built-in reconciliation checks. Desktop and containerised web app.</p>
+                    <div><span class="chip">.NET 10</span><span class="chip">ISO 20022</span><span class="chip">Kubernetes</span></div>
+                </div>
+            </div>
+            <p style="margin-top:18px;"><a asp-page="/ProjectsAndCaseStudies" class="btn-ghost dark">View all projects &rarr;</a></p>
+        </section>
+
+        <!-- Where I've worked -->
+        <section class="section">
+            <h2 class="section-title">Where I've worked</h2>
+            <p class="section-lead">Banks, payments companies, an airline, SaaS and consulting, across four countries.</p>
+            <div class="card-x">
+                <div class="logos">
+                    <img src="~/assets/img/myobLogo.png" alt="MYOB" title="MYOB" />
+                    <img src="~/assets/img/westpacLogo.png" alt="Westpac New Zealand" title="Westpac New Zealand" />
+                    <img src="~/assets/img/provokeLogo.png" alt="Provoke Solutions" title="Provoke Solutions" />
+                    <img src="~/assets/img/estarLogo.PNG" alt="eStar" title="eStar" />
+                    <img src="~/assets/img/edgeLogo.jpg" alt="Edge Learning Solutions" title="Edge Learning Solutions" />
+                    <img src="~/assets/img/fzlogo.jpg" alt="flydubai" title="flydubai" />
+                    <img src="~/assets/img/ciblogo.png" alt="CIB Finance" title="CIB Finance" />
+                    <img src="~/assets/img/cmnetworklogo.png" alt="CM Network" title="CM Network" />
+                    <img src="~/assets/img/OtagoLogo.png" alt="University of Otago" title="University of Otago (MBA)" />
+                </div>
+                <p style="margin:16px 0 0;"><a asp-page="/WorkHistory">See full career history &rarr;</a></p>
+            </div>
+        </section>
+
+        <!-- Intro video -->
+        <section class="section">
+            <h2 class="section-title">A quick hello</h2>
+            <div class="card-x intro-video" style="padding:10px;">
+                <video autoplay muted loop playsinline preload="metadata" id="page-inner-home-video">
+                    <source src="~/assets/Files/bghome5.mp4" type="video/mp4">
+                </video>
+            </div>
+        </section>
+
+        <!-- Call to action -->
+        <section class="section">
+            <div class="cta-band">
+                <div>
+                    <h3>Let's connect</h3>
+                    <p>Always happy to talk about agentic AI, enterprise integration, payments and technology leadership.</p>
+                </div>
+                <div class="actions" style="display:flex; gap:12px; flex-wrap:wrap;">
+                    <a asp-page="/Contact" class="btn-cta">Get in touch</a>
+                    <a href="~/assets/Files/DawoodAli.pdf" target="_blank" class="btn-ghost">Download CV</a>
+                </div>
+            </div>
+        </section>
+
+    </div>
 </div>

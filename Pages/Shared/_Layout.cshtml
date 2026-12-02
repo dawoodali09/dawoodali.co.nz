@@ -9,16 +9,24 @@
     <link href="~/css/font-awesome.css" rel="stylesheet">
     <link href="~/css/basic.css" rel="stylesheet">
     <link href="~/css/custom.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="~/css/brand.css" rel="stylesheet" asp-append-version="true">
     <link href='https://fonts.googleapis.com/css?family=Open+Sans' rel='stylesheet'>
     <link href='https://fonts.googleapis.com/css?family=Anonymous+Pro' rel='stylesheet'>
 
     <link rel="apple-touch-icon" sizes="180x180" href="~/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="~/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="~/favicon-16x16.png">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#0b1f3a">
 
-    <meta name="description" content="Official/personal web of Dawood Ali.">
-    <meta name="keywords" content="Dawood Ali, ICT Professional, Melbourne, Australia, New Zealand">
+    <meta name="description" content="Dawood Ali - Melbourne-based technology leader in agentic AI and enterprise integration (Workday, Stripe, AWS). 17+ years across banking, payments, fintech and aviation. MBA (Otago).">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Dawood Ali | Technology Leader - Agentic AI & Enterprise Integration">
+    <meta property="og:description" content="Dawood Ali - Melbourne-based technology leader in agentic AI and enterprise integration (Workday, Stripe, AWS). 17+ years across banking, payments, fintech and aviation. MBA (Otago).">
+    <meta property="og:image" content="https://@(Context.Request.Host.Host)/assets/img/dawood-portrait.jpg">
+    <meta name="twitter:card" content="summary">
+    <meta name="keywords" content="Dawood Ali, Technology Leader, Agentic AI, Enterprise Integration, Workday, Stripe, AWS, Payments, Fintech, MBA, Melbourne, Australia, New Zealand">
     <link rel="canonical" href="https://@(Context.Request.Host.Host.EndsWith(".nz", StringComparison.OrdinalIgnoreCase) ? "dawoodali.co.nz" : "dawoodali.au")@(Context.Request.Path)" />
     <meta name="author" content="Dawood Ali">
 
@@ -59,14 +67,11 @@
                 </div>
             </div>
             <div class="header-right">
-                <a href="mailto:dawoodali@gmail.com" title="Email"><i class="fa fa-envelope small" style="color:black;"> <b>dawoodali@gmail.com</b></i></a> <br>               
-                
-                <a href="https://www.tiktok.com/@@dawoodali_009" target="_blank" title="Tiktok"><i class="fab fa-tiktok black pull-right" style="margin-left:3px; text-decoration:none; color:black;"></i></a>
-                <a href="https://github.com/dawoodali09" target="_blank" title="Github"><i class="fa fa-github pull-right" style="color:black;"></i></a>                
-                <a href="http://x.com/dawoodali" target="_blank" title="X"><i class="fa fa-twitter pull-right" style="color:black;"></i></a>
-                <a href="https://www.youtube.com/dawoodali009" target="_blank" title="Youtube Channel"><i class="fa fa-youtube pull-right" style="color:black;"></i></a>
-                <a href="https://www.facebook.com/itsdawoodali/" target="_blank" title="Facebook"><i class="fa fa-facebook pull-right" style="color:black;"></i></a>
-                <a href="https://nz.linkedin.com/in/dawoodali009" target="_blank" title="LinkedIn Profile"><i class="fa fa-linkedin pull-right" style="color:black;"></i></a>
+                <span class="brand-tagline">Agentic AI &middot; Enterprise Integration &middot; Payments</span>
+                <a href="https://www.linkedin.com/in/dawoodali009" target="_blank" rel="noopener" title="LinkedIn"><i class="fa fa-linkedin"></i></a>
+                <a href="https://github.com/dawoodali09" target="_blank" rel="noopener" title="GitHub"><i class="fa fa-github"></i></a>
+                <a href="mailto:dawoodali@gmail.com" title="Email"><i class="fa fa-envelope"></i></a>
+                <a asp-page="/Contact" class="btn-cta">Let's talk</a>
             </div>
         </nav>
 
@@ -74,14 +79,15 @@
             <div class="sidebar-collapse">
                 <ul class="nav" id="main-menu">
                     <li>
-                        <div class="page-caption" style="max-height:60px;">
-                            <label style="margin-top:10px; margin-left:-10px;" class="cursor typewriter-animation">@ViewBag.Title</label>
+                        <div class="page-caption">
+                            <span class="side-name">Dawood Ali</span>
+                            <span class="side-role">Technology Leader &middot; Agentic AI &amp; Enterprise Integration &middot; MBA</span>
                         </div>
                     </li>
                     <li><a asp-area="" asp-page="/Index"><i class="fa fa-home"></i> Home</a></li>                    
                     <li><a asp-area="" asp-page="/About"><i class="fa fa-user"></i> About Me</a></li>
                     <li><a asp-area="" asp-page="/WorkHistory"><i class="fa fa-road"></i> Career</a></li>
-                    <li><a asp-area="" asp-page="/Education"><i class="fa fa-mortar-board"></i>Education & Certifications</a></li>
+                    <li><a asp-area="" asp-page="/Education"><i class="fa fa-mortar-board"></i> Education & Certifications</a></li>
                     <li><a asp-area="" asp-page="/Skills"><i class="fa fa-book"></i> Skills & Expertise</a></li>
                     <li><a asp-area="" asp-page="/ProjectsAndCaseStudies"><i class="fa fa-pie-chart"></i> Projects & Case Studies</a></li>
                     @*<li><a asp-area="" asp-page="/blogs"><i class="fa fa-group"></i> Thought Leadership - Blog</a></li> *@
@@ -95,7 +101,7 @@
                             <a href="http://x.com/dawoodali" target="_blank" title="X"><i class="fa fa-twitter" style=""></i></a>
                             <a href="https://www.youtube.com/dawoodali009" target="_blank" title="Youtube Channel"><i class="fa fa-youtube" style=""></i></a>
                             <a href="https://www.facebook.com/itsdawoodali/" target="_blank" title="Facebook"><i class="fa fa-facebook" style=""></i></a>
-                            <a href="https://nz.linkedin.com/in/dawoodali009" target="_blank" title="LinkedIn Profile"><i class="fa fa-linkedin" style=""></i></a>
+                            <a href="https://www.linkedin.com/in/dawoodali009" target="_blank" title="LinkedIn Profile"><i class="fa fa-linkedin" style=""></i></a>
                         </div>
                     </li>
                     
@@ -115,7 +121,7 @@
                 <a href="http://x.com/dawoodali" target="_blank" title="X"><i class="fa fa-twitter" style=""></i></a>
                 <a href="https://www.youtube.com/dawoodali009" target="_blank" title="Youtube Channel"><i class="fa fa-youtube" style=""></i></a>
                 <a href="https://www.facebook.com/prodawood/?fref=ts" target="_blank" title="Facebook"><i class="fa fa-facebook" style=""></i></a>
-                <a href="https://nz.linkedin.com/in/dawoodali009" target="_blank" title="LinkedIn Profile"><i class="fa fa-linkedin" style=""></i></a>
+                <a href="https://www.linkedin.com/in/dawoodali009" target="_blank" title="LinkedIn Profile"><i class="fa fa-linkedin" style=""></i></a>
             </div>
             <div style="text-align:center;">www.@(Context.Request.Host.Host.EndsWith(".nz", StringComparison.OrdinalIgnoreCase) ? "dawoodali.co.nz" : "dawoodali.au") &copy; @DateTime.UtcNow.Year</div>
         </div>

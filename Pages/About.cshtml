@@ -1,92 +1,80 @@
 ﻿@page
 @model dawoodali.co.nz.Pages.AboutModel
 @{
+    ViewBag.Title = "About";
+    var years = DateTime.Now.Year - 2008;
 }
+<div id="page-wrapper">
+    <div id="page-inner">
+        <h1 class="page-head-line">About me</h1>
+        <p class="page-subhead-line">Technology leader &middot; Agentic AI &amp; enterprise integration &middot; MBA (Otago) in strategy and operational excellence</p>
 
-@{
-    ViewBag.Title = "Who am I ";
-}
-<div id="page-wrapper" >
-    <div id="page-inner" >
-        <div class="row" >
-            <div class="col-md-12 text-center responsive">
-                <h1 class="neon-text page-head-line">My Life Philosophy</h1>
-                <h2 class="page-subhead-line cursor  typewriter-animation" 
-                style="margin-top:55px; padding:15px; font-style:normal; font-weight:bolder; letter-spacing:1px;"> “The universe is simple and calm; its laws are elementary. Simplicity is the key to unlocking its mysteries.”</h2>
-            </div>
-        </div>
-
-       
-
-        <div class="row">
-            <div class="col-md-12">
-                <div class="card shadow-sm border-0" style="background-color: #6C7171; border-radius: 10px; ">
-                    <div class="card-body" style="font-family: Verdana, Geneva, Tahoma, sans-serif; padding: 30px; color:#E0D1E6; justify-content:normal;">
-                        <p></p>
-                        <p>
-                            Hi, I’m <b>Dawood Ali</b>, a seasoned technology professional with over <label>@(DateTime.Now.Year - 2008)</label> years of experience in information systems design and development.
-                        </p>
-
-                        <p>
-                            My expertise spans across banking, aviation, payments, e-commerce, media, and broadcasting, where I have successfully led teams and delivered innovative solutions. With a strong foundation in Computer Science from FAST-NU Karachi and an MBA from the University of Otago, New Zealand, I bring a unique blend of technical expertise and business acumen to the table.
-                        </p>
-
-                        <p>
-                            My career journey has taken me across the UAE, New Zealand and Australia, working with global organizations and gaining invaluable experience in leadership, team management, and cutting-edge technology solutions. I specialize in developing small to large-scale applications, driving digital transformation, and bridging the gap between technology and human-centric solutions.
-                        </p>
-
-                        <p>
-                            Beyond my professional endeavors, I have a passion for music, videography, photography, water sports, and traveling. I enjoy creating video logs and capturing life’s moments, which fuels my creativity and enhances my problem-solving approach in tech projects.
-                        </p>
-
-                        <p>
-                            This website serves as my professional portfolio, where you can explore my career journey, skills, key projects, case studies, and blog insights. Feel free to download my resume or reach out if you’d like to collaborate or discuss exciting opportunities. Let’s connect and create something amazing together!
-                        </p>
-                    </div>
+        <div class="about-grid">
+            <div>
+                <img src="~/assets/img/dawood-portrait.jpg" alt="Dawood Ali" />
+                <div class="card-x" style="margin-top:18px; padding:16px;">
+                    <p style="margin:0 0 6px;"><i class="fa fa-map-marker" style="color:var(--teal); width:18px;"></i> Melbourne, Australia</p>
+                    <p style="margin:0 0 6px;"><i class="fa fa-briefcase" style="color:var(--teal); width:18px;"></i> MYOB</p>
+                    <p style="margin:0;"><i class="fa fa-graduation-cap" style="color:var(--teal); width:18px;"></i> MBA, University of Otago</p>
                 </div>
-
             </div>
-           @*  <div class="col-md-4 text-center d-flex align-items-center justify-content-center">
-                <img src="~/assets/img/ProPicHead.jpg" class="img-fluid" alt="Dawood Ali" style="max-height: 80%; width: 100%; object-fit: cover; border-radius: 10px;">
-            </div> *@
-        </div>
+            <div class="about-body">
+                <p>
+                    Hi, I'm <b>Dawood Ali</b>. For @years years I've designed and built the systems that move money, people data and
+                    information between organisations, in banking, payments, fintech, aviation, education, e-commerce and broadcasting.
+                </p>
+                <p>
+                    Today I look after the middleware that connects MYOB's finance platforms to Workday Financials, and I keep finance APIs reliable.
+                    Before that I laid the foundation of Westpac New Zealand's Workday integration ecosystem, delivering more than 80 integrations
+                    under strict banking compliance. Earlier in my career I built PCI DSS payment gateways in the UAE and led payment and fraud-prevention
+                    work for flydubai's passenger service system.
+                </p>
+                <p>
+                    I'm passionate about <b>agentic AI</b> used responsibly. I build AI assistants and agents that keep a human in the loop:
+                    they show exactly what they'll do, cite their sources and protect credentials. My recent work ranges from Jira and Confluence agents
+                    to AI incident investigation and a private RAG companion for my MBA.
+                </p>
+                <p>
+                    My MBA from the University of Otago, focused on strategy and operational excellence, sits alongside a Computer Science degree from FAST-NU Karachi.
+                    That mix lets me talk strategy with leaders and architecture with engineers, and connect the two.
+                </p>
 
-        <div class="container">
-            <div class="row">
-                <div class="col-12">
-                    <div class="custom-divider"></div>
+                <div class="quote">"The universe is simple and calm; its laws are elementary. Simplicity is the key to unlocking its mysteries."</div>
+
+                <p>
+                    Outside work I enjoy music, videography, photography, water sports and travel. My career has taken me across Pakistan, the UAE,
+                    New Zealand and now Australia.
+                </p>
+                <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:20px;">
+                    <a asp-page="/Contact" class="btn-cta">Get in touch</a>
+                    <a href="~/assets/Files/DawoodAli.pdf" target="_blank" class="btn-ghost dark">Download CV</a>
+                    <a href="https://www.linkedin.com/in/dawoodali009" target="_blank" rel="noopener" class="btn-ghost dark"><i class="fa fa-linkedin"></i>&nbsp; LinkedIn</a>
                 </div>
             </div>
         </div>
 
-        <div class="row">
-            <div class="col-md-4">
-                <div class="main-box mb-dull">
-                    <a href="#">
-                        <i class="fa fa-rocket fa-5x"></i>
-                        <h5>Exceptionally talented, What others say about me</h5>
-                    </a>
+        <section class="section">
+            <h2 class="section-title">How I work</h2>
+            <div class="grid grid-3">
+                <div class="card-x">
+                    <div class="icon-badge"><i class="fa fa-shield"></i></div>
+                    <h3>Safe by design</h3>
+                    <p>Compliance, security and auditability come first, from banking-grade integrations to AI that asks before it acts.</p>
+                </div>
+                <div class="card-x">
+                    <div class="icon-badge"><i class="fa fa-cogs"></i></div>
+                    <h3>Operational excellence</h3>
+                    <p>Automate the routine, measure what matters and leave every process simpler than I found it.</p>
+                </div>
+                <div class="card-x">
+                    <div class="icon-badge"><i class="fa fa-users"></i></div>
+                    <h3>Bridge builder</h3>
+                    <p>Translating between business, engineering and external providers, and mentoring the people I work with.</p>
                 </div>
             </div>
-            <div class="col-md-4">
-                <div class="main-box mb-dull">
-                    <a href="#">
-                        <i class="fa fa-certificate fa-5x"></i>
-                        <h5>BS in Computer Science & MBA Holder</h5>
-                    </a>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="main-box mb-dull">
-                    <a href="#">
-                        <i class="fa fa-globe fa-5x"></i>
-                        <h5>Global Experience: Worked with various nationalities</h5>
-                    </a>
-                </div>
-            </div>
-        </div>
+        </section>
 
-       @*  <div class="row">
+        @*  <div class="row">
             <div class="col-md-12">
                 <div class="panel panel-primary">
                     <div class="panel-heading">Contact Me <b><a href="/Home/Contact" style="text-decoration:none; color:white;">Here</a></b> for more details.</div>
@@ -126,11 +114,3 @@
         </div> *@
     </div>
 </div>
-<script type="text/javascript">
-    document.addEventListener("DOMContentLoaded", function () {
-    if (window.innerWidth <= 768) {
-        document.querySelector(".cursor").classList.add("mobile-h2");
-    }
-});
-</script>
-

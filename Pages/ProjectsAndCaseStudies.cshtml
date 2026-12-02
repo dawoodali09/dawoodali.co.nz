@@ -1,77 +1,88 @@
-﻿@page
+@page
 @model dawoodali.co.nz.Pages.ProjectsAndCaseStudiesModel
-
+@using M = dawoodali.co.nz.Pages.ProjectsAndCaseStudiesModel
 @{
-    ViewBag.Title = "Projects and Cases";
+    ViewBag.Title = "Projects & Case Studies";
 }
-
-<style>
-    .col-12 {
-        padding: 10px;
-    }
-
-    h3 {
-        color: #333;
-        font-size: 18px;
-        margin-bottom: 10px;
-    }
-
-   
-
-    a {
-        font-weight: bold;
-        transition: color 0.3s ease;
-    }
-
-        a:hover {
-            color: #0056b3;
-        }
-
-
-
-        div[style*="box-shadow"]:hover {
-            transform: scale(0.99);
-        }
-</style>
-
 
 <div id="page-wrapper">
     <div id="page-inner">
-        <div class="row">
-            <div class="col-md-12">
-                <h1 class="page-head-line">Past Academic and Professional Projects</h1>
-                <h1 class="page-subhead-line">
-                    “Throughout my career and education, I have gained valuable insights and expertise from the projects I have undertaken. Each project has contributed to my professional growth, refining my skills and deepening my knowledge. I believe that the lessons learned and the outcomes achieved can serve as valuable references for others, offering insights and inspiration for similar challenges and opportunities.”
-                </h1>
-            </div>
-        </div>
-        <!-- /. ROW -->
-        <div class="row">
-            @if (Model.Projects != null)
+        <h1 class="page-head-line">Projects &amp; case studies</h1>
+        <p class="page-subhead-line">
+            From AI agents and Workday tooling to payment gateways and MBA strategy work: a selection of what I've designed, built and analysed,
+            many with source code you can explore.
+        </p>
+
+        <div class="filters" id="filters">
+            <button class="on" data-f="all">All (@Model.Projects.Count)</button>
+            @foreach (var c in M.Categories)
             {
-                @for (int i = 0; i < Model.Projects.Count; i++)
+                var n = Model.Projects.Count(p => M.Get(p, "Category") == c);
+                if (n > 0)
                 {
-                    var project = Model.Projects[i];
-                    <div class="col-12" style="margin-bottom: 20px;">
-                        <div style="border: 1px solid #ddd; border-radius: 5px; padding: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
-                            <h3>@project["Project Name"]</h3>
-                            <p><strong>Date:</strong> @project["Dates"]</p>
-                            <p><strong>Type:</strong> @project["ProjectType"]</p>
-                            <div>@Html.Raw(project["Description"])</div>
-                            @if ((bool)project["HasLink"])
-                            {
-                                <p><a href="@project["Link"]" target="_blank" style="color: #007bff; text-decoration: underline;">Download</a></p>
-                            }
-                        </div>
-                    </div>
+                    <button data-f="@M.Slug(c)">@c (@n)</button>
                 }
             }
-            else
+        </div>
+
+        <div class="grid grid-3" id="projects">
+            @foreach (var p in Model.Projects)
             {
-                <p>No projects available to display.</p>
+                var featured = M.Get(p, "Featured").Equals("True", StringComparison.OrdinalIgnoreCase);
+                var tech = M.Get(p, "Tech");
+                var code = M.Get(p, "Code");
+                var live = M.Get(p, "Live");
+                var hasLink = M.Get(p, "HasLink").Equals("True", StringComparison.OrdinalIgnoreCase);
+                <div class="card-x proj @(featured ? "featured" : "")" data-c="@M.Slug(M.Get(p, "Category"))">
+                    <div class="meta">
+                        <span class="chip @(featured ? "teal" : "")">@M.Get(p, "Category")</span>
+                        @M.Get(p, "Dates")
+                    </div>
+                    <h3>@M.Get(p, "Project Name")</h3>
+                    <div class="desc">@Html.Raw(M.Get(p, "Description"))</div>
+                    @if (!string.IsNullOrWhiteSpace(tech))
+                    {
+                        <div style="margin:10px 0 6px;">
+                            @foreach (var t in tech.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Take(7))
+                            {
+                                <span class="chip">@t</span>
+                            }
+                        </div>
+                    }
+                    <div class="links">
+                        @if (!string.IsNullOrWhiteSpace(code))
+                        {
+                            <a href="@code" target="_blank" rel="noopener"><i class="fa fa-github"></i> Code</a>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(live))
+                        {
+                            <a href="@live" target="_blank" rel="noopener"><i class="fa fa-external-link"></i> Live demo</a>
+                        }
+                        @if (hasLink && M.Get(p, "Link") != "#" && M.Get(p, "Link") != "")
+                        {
+                            <a href="@M.Get(p, "Link")" target="_blank"><i class="fa fa-file-text-o"></i> Read the document</a>
+                        }
+                    </div>
+                </div>
             }
         </div>
     </div>
-    <!-- /. PAGE INNER -->
 </div>
-<!-- /. PAGE WRAPPER -->
+
+@section scripts {
+    <script>
+        (function () {
+            var buttons = document.querySelectorAll('#filters button');
+            var cards = document.querySelectorAll('#projects .proj');
+            function apply(f) {
+                buttons.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-f') === f); });
+                cards.forEach(function (c) { c.style.display = (f === 'all' || c.getAttribute('data-c') === f) ? '' : 'none'; });
+            }
+            buttons.forEach(function (b) {
+                b.addEventListener('click', function () { var f = b.getAttribute('data-f'); apply(f); history.replaceState(null, '', f === 'all' ? location.pathname : '#' + f); });
+            });
+            var h = location.hash.replace('#', '');
+            if (h && document.querySelector('#filters button[data-f="' + h + '"]')) apply(h);
+        })();
+    </script>
+}
