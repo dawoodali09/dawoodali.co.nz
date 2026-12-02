@@ -1,4 +1,4 @@
-# See https://aka.ms/customizecontainer to learn how to customize your debug container and how Visual Studio uses this Dockerfile to build your images for faster debugging.
+﻿# See https://aka.ms/customizecontainer to learn how to customize your debug container and how Visual Studio uses this Dockerfile to build your images for faster debugging.
 
 # This stage is used when running from VS in fast mode (Default for Debug configuration)
 FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS base
@@ -27,4 +27,8 @@ RUN dotnet publish "./dawoodali.co.nz.csproj" -c $BUILD_CONFIGURATION -o /app/pu
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
+# Linux is case-sensitive; Windows/IIS is not. Serve /assets/files/* as well as /assets/Files/* (old links, cached pages).
+USER root
+RUN ln -s Files /app/wwwroot/assets/files
+USER $APP_UID
 ENTRYPOINT ["dotnet", "dawoodali.co.nz.dll"]
