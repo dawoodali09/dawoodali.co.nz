@@ -25,7 +25,16 @@
                 <div style="font-family:Verdana; font-size:medium; text-align:center; margin: 20px 0;">
                     <p>
                         <strong>Email:</strong> <a href="mailto:dawoodali@gmail.com">dawoodali@gmail.com</a><br>
-                        <strong>Phone:</strong> <a href="tel:+64224017621">+64 22 401 7621</a>
+                        @if (ViewContext.HttpContext.Request.Host.Host.EndsWith(".nz", StringComparison.OrdinalIgnoreCase))
+                        {
+                            <strong>Phone:</strong> <a href="tel:+64224017621">+64 22 401 7621</a><br>
+                            <strong>Location:</strong> <span>New Zealand</span>
+                        }
+                        else
+                        {
+                            <strong>Phone:</strong> <a href="tel:+61452597621">+61 452 597 621</a><br>
+                            <strong>Location:</strong> <span>Melbourne, Australia</span>
+                        }
                     </p>
                     <p>
                         I am always open to discussing innovative ideas, exciting projects, or potential collaborations. Let's work together!

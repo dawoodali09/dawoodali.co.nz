@@ -18,7 +18,8 @@
     <meta name="theme-color" content="#ffffff">
 
     <meta name="description" content="Official/personal web of Dawood Ali.">
-    <meta name="keywords" content="Dawood Ali, ICT Professional, New Zealand">
+    <meta name="keywords" content="Dawood Ali, ICT Professional, Melbourne, Australia, New Zealand">
+    <link rel="canonical" href="https://@(Context.Request.Host.Host.EndsWith(".nz", StringComparison.OrdinalIgnoreCase) ? "dawoodali.co.nz" : "dawoodali.au")@(Context.Request.Path)" />
     <meta name="author" content="Dawood Ali">
 
     <!-- Google Analytics -->
@@ -49,9 +50,10 @@
                 </button>
                 <div class="neon-container">
                     <p class="neon-text">
-                        <a class="navbar-brand" asp-area="" asp-page="/Index">
+                        <a class="navbar-brand" asp-area="" asp-page="/Index" style="white-space:nowrap;">
                             <img src="~/assets/img/Dawood.jpg" class="img-logo" alt="Dawood Ali">&nbsp;Dawood Ali
-                            <img src="~/assets//img/sfern.png"  style="max-height:23px; margin-top:-10px; margin-left:-10px;" />
+                            <img src="~/assets/img/sfern.png" alt="New Zealand silver fern" title="New Zealand" style="max-height:23px; margin-top:-10px; margin-left:-10px;" />
+                            <img src="~/assets/img/kangaroo.svg" alt="Australian kangaroo" title="Australia" style="height:20px; margin-top:-10px; margin-left:-4px;" />
                         </a>
                     </p>
                 </div>
@@ -115,7 +117,7 @@
                 <a href="https://www.facebook.com/prodawood/?fref=ts" target="_blank" title="Facebook"><i class="fa fa-facebook" style=""></i></a>
                 <a href="https://nz.linkedin.com/in/dawoodali009" target="_blank" title="LinkedIn Profile"><i class="fa fa-linkedin" style=""></i></a>
             </div>
-            <div style="text-align:center;">www.dawoodali.co.nz &copy; @DateTime.UtcNow.Year</div>
+            <div style="text-align:center;">www.@(Context.Request.Host.Host.EndsWith(".nz", StringComparison.OrdinalIgnoreCase) ? "dawoodali.co.nz" : "dawoodali.au") &copy; @DateTime.UtcNow.Year</div>
         </div>
     </div>
 
