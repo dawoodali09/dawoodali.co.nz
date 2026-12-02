@@ -58,6 +58,18 @@
                             <p><strong>Date:</strong> @project["Dates"]</p>
                             <p><strong>Type:</strong> @project["ProjectType"]</p>
                             <div>@Html.Raw(project["Description"])</div>
+                            @if (project.ContainsKey("Tech") && !string.IsNullOrWhiteSpace(project["Tech"]?.ToString()))
+                            {
+                                <p><strong>Tech:</strong> @project["Tech"]</p>
+                            }
+                            @if (project.ContainsKey("Code") && !string.IsNullOrWhiteSpace(project["Code"]?.ToString()))
+                            {
+                                <p style="display:inline-block; margin-right:15px;"><a href="@project["Code"]" target="_blank" rel="noopener" style="color: #007bff; text-decoration: underline;">View code</a></p>
+                            }
+                            @if (project.ContainsKey("Live") && !string.IsNullOrWhiteSpace(project["Live"]?.ToString()))
+                            {
+                                <p style="display:inline-block;"><a href="@project["Live"]" target="_blank" rel="noopener" style="color: #007bff; text-decoration: underline;">Live demo</a></p>
+                            }
                             @if ((bool)project["HasLink"])
                             {
                                 <p><a href="@project["Link"]" target="_blank" style="color: #007bff; text-decoration: underline;">Download</a></p>
